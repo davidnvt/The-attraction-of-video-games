@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: The attraction of video games | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #b8860b;
+            --accent-light: #fef5e6;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 55%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+        }
+        .quiz-section {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #8b5a2b;
+            margin-bottom: 0.3rem;
+        }
+        .passage-subtitle {
+            font-style: italic;
+            font-size: 0.8rem;
+            color: #4a6a7a;
+            margin-bottom: 0.5rem;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 0.5rem;
+        }
+        .brand-link:hover {
+            background: #e3eaf2;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .section-label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #8b5a2b;
+            display: inline-block;
+            margin-right: 6px;
+        }
+        .para-with-drop {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 0.8rem;
+        }
+        .para-label {
+            font-weight: 800;
+            font-size: 0.9rem;
+            background: #eef2f9;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            flex-shrink: 0;
+            color: #8b5a2b;
+        }
+        .para-content {
+            flex: 1;
+        }
+        .drop-slot-passage {
+            background: #f8f9fc;
+            border: 2px dashed #b9c4cf;
+            border-radius: 20px;
+            min-width: 200px;
+            max-width: 100%;
+            text-align: left;
+            padding: 5px 12px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #2c5a6e;
+            display: inline-block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .drop-slot-passage.drag-over {
+            background: #e0f0e8;
+            border-color: #2c9c6e;
+        }
+        .drop-slot-passage.filled {
+            background: #e6f4ea;
+            border: 2px solid #2c9c6e;
+            color: #1f5e3a;
+            cursor: grab;
+        }
+
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .headings-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+            background: #fefaf0;
+            padding: 12px;
+            border-radius: 28px;
+            border: 1px solid #ffe1b3;
+            min-height: 70px;
+        }
+        .heading-drag {
+            background: white;
+            border: 2px solid #b8860b;
+            border-radius: 40px;
+            padding: 5px 16px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            white-space: nowrap;
+            display: inline-block;
+            transition: 0.1s;
+        }
+        .heading-drag:active {
+            cursor: grabbing;
+        }
+        .heading-drag.dragging {
+            opacity: 0.4;
+        }
+
+        .people-match-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 14px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .people-statement {
+            flex: 3;
+            font-size: 0.75rem;
+            background: #faf9fe;
+            padding: 6px 12px;
+            border-radius: 18px;
+            line-height: 1.4;
+        }
+        .people-select {
+            width: 180px;
+            padding: 6px 8px;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .people-select:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .summary-input {
+            display: inline-block;
+            width: 120px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 5px 8px;
+            font-size: 0.7rem;
+            border-radius: 40px;
+            border: 1.5px solid #d0dae5;
+            text-align: center;
+            background: white;
+            font-weight: 500;
+            transition: 0.15s;
+        }
+        .summary-input input:focus {
+            outline: none;
+            border-color: #b8860b;
+            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.15);
+        }
+        .summary-input input:disabled {
+            background: #f0f2f5;
+            cursor: not-allowed;
+        }
+
+        .btn-submit {
+            background: #8b5a2b;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+        }
+        .btn-submit:hover:not(:disabled) {
+            background: #6b3f1c;
+            transform: scale(0.98);
+        }
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255, 255, 245, 0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.15s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255, 255, 245, 0.35);
+        }
+
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 8px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.5;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .explanation-box strong {
+            color: #1f3e48;
+        }
+        .explanation-box .correct {
+            color: #1f8a4a;
+        }
+        .explanation-box .incorrect {
+            color: #b13a3a;
+        }
+
+        .expert-list-note {
+            background: #f0f4fa;
+            padding: 10px 14px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            font-size: 0.7rem;
+            line-height: 1.5;
+        }
+        .expert-list-note .expert-name {
+            font-weight: 600;
+        }
+
+        @media (max-width: 950px) {
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-section,
+            .quiz-section {
+                width: 100%;
+                height: auto;
+                max-height: none;
+                overflow-y: visible;
+            }
+            .reading-section {
+                border-right: none;
+                border-bottom: 1px solid var(--border-light);
+            }
+        }
+        @media (max-width: 600px) {
+            .reading-section,
+            .quiz-section {
+                padding: 1rem;
+            }
+            .people-match-item {
+                flex-direction: column;
+            }
+            .people-select {
+                width: 100%;
+            }
+            .summary-input {
+                width: 90px;
+            }
+            .drop-slot-passage {
+                min-width: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- LEFT: PASSAGE -->
+        <div class="reading-section">
+            <div>
+                <h1>The attraction of video games</h1>
+                <div class="passage-subtitle"><i class="fas fa-quote-left" style="color:#b8860b;margin-right:4px;"></i> The world's love of video games has much to do with people's desires and motives</div>
+                <div class="brand-group">
+                    <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng – Academic Reading</a>
+                    <span class="badge-passage"><i class="fas fa-paragraph"></i> 6 sections (A–F)</span>
+                </div>
+            </div>
+
+            <!-- Section A -->
+            <div class="para-with-drop">
+                <div class="para-label">A</div>
+                <div class="para-content">
+                    <span class="drop-slot-passage" data-para="14" id="drop-14"></span>
+                    <p><span class="section-label">A</span> Video games, it is often claimed, are about wasting time. It is a misunderstanding that players and game makers have been trying to correct for many years. While movies and television are endlessly analysed in the media, games are often dismissed as irresponsible, unimportant by-products of the broader digital revolution.</p>
+                    <p>But a growing number of experts disagree. This is, after all, an entertainment medium that worldwide makes $50 billion a year. Using ideas from psychology and sociology, theorists and designers suggest that our love of video games may actually have important things to tell us about our most basic desires and motivations.</p>
+                    <p>Game design has become a big business and has led to the creation of a multitude of companies. 'The industry attitude toward training has changed radically,' says prominent game researcher Jesper Juul. 'I recall hearing professionals claim that game design was a strange and unteachable art, but now this attitude has mostly faded.' Designing video games is increasingly recognised as a valid field of university study throughout the world.</p>
+                </div>
+            </div>
+
+            <!-- Section B -->
+            <div class="para-with-drop">
+                <div class="para-label">B</div>
+                <div class="para-content">
+                    <span class="drop-slot-passage" data-para="15" id="drop-15"></span>
+                    <p><span class="section-label">B</span> Central to an understanding of games is the theory that games are fun because they teach us in a way that our brains prefer, that is, through systems and puzzles. Raph Koster, designer of multiplayer fantasy games, points out that an effective learning environment is one in which failure is acceptable, even welcomed. Accordingly, Koster says that in games, the player enters into a situation where the rules of the real world don't apply – and typically being judged on success and failure is part of the real world. When gaming, people feel free to try things and to learn, and not worry about what might happen.</p>
+                    <p>Consistently, Koster says, the best games are the ones that provide us with interesting tools such as weapons or magic, and allow us to experiment with them. For example, in one early game, players are given the ability to jump, and can practise this for as long as they like, but to get to the next stage they need to master this ability so they can leap over an enemy and onto a platform.</p>
+                    <p>'Games allow us to create these little systems where learning is controlled really brilliantly,' says Margaret Robertson, director at a London-based game design company. 'Something we don't talk about is that, actually, one of the strengths of games is the vague sense of disapproval that still surrounds them – they feel like something that's forbidden!' And that can, of course, be very exciting.</p>
+                </div>
+            </div>
+
+            <!-- Section C -->
+            <div class="para-with-drop">
+                <div class="para-label">C</div>
+                <div class="para-content">
+                    <span class="drop-slot-passage" data-para="16" id="drop-16"></span>
+                    <p><span class="section-label">C</span> Another important element in the popularity of games is the player's ability to determine what happens. Games tap into our need to have direction; this is very obvious in games where we shape the lives of virtual humans, but it's becoming a vital element of action adventures too.</p>
+                    <p>'Games are increasingly complex systems,' says Dan Pinchbeck, an experimental game designer. 'There's an emphasis on the pleasure of choosing and planning. We've moved quite dramatically away from the very first video games. These games mostly involved the player merely reacting to events. But games, then, became more about approaching a situation and making a plan depending on your preferred play style.'</p>
+                </div>
+            </div>
+
+            <!-- Section D -->
+            <div class="para-with-drop">
+                <div class="para-label">D</div>
+                <div class="para-content">
+                    <span class="drop-slot-passage" data-para="17" id="drop-17"></span>
+                    <p><span class="section-label">D</span> Many studios design their games around reward systems. 'A good game will have progression at the end of each level, but it will also provide surprise rewards halfway through,' says Ben Weedon, a games studio consultant. 'In a game, you're essentially pressing the same buttons and doing the same things over and over again, so you need those occasional surprises to stay motivated.'</p>
+                </div>
+            </div>
+
+            <!-- Section E -->
+            <div class="para-with-drop">
+                <div class="para-label">E</div>
+                <div class="para-content">
+                    <span class="drop-slot-passage" data-para="18" id="drop-18"></span>
+                    <p><span class="section-label">E</span> Games have constantly evolved over the years and continue to do so right up to the present. Now, incorporating a narrative structure into a game is becoming increasingly important. Many games have adopted Hollywood's three-act structure, which is designed to maintain our loyalty to a particular game. As in many films, a short final act is often used to give a sense of acceleration towards a preferably startling climax. Opening levels of games are also short, because this flatters us into thinking we're making good progress, whereas the middle levels are more extensive.</p>
+                </div>
+            </div>
+
+            <!-- Section F -->
+            <div class="para-with-drop">
+                <div class="para-label">F</div>
+                <div class="para-content">
+                    <span class="drop-slot-passage" data-para="19" id="drop-19"></span>
+                    <p><span class="section-label">F</span> Games even tap into our friendships. The rise of multiplayer gaming means that gaming increasingly involves social interaction. And other businesses are taking notice and using this as an element in advertising their brands. Then there's the new concept of 'gamification', in which websites and smartphone apps are being designed like games, with high scores and achievement points to keep customers entertained. Research estimates that businesses spent more than $100 million worldwide on gamification projects last year, a figure predicted to rise to $1.6 billion in the next four years.</p>
+                    <p>So, in fact, games aren't just an insignificant fad, as some people might suggest. They fulfill intrinsic human needs, whether we are conscious of it or not. The loop of learning control and rewards is at the heart of something very important, and very attractive.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: QUIZ -->
+        <div class="quiz-section">
+            <div class="score-area">
+                <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+                <span id="scoreDisplay">0 / 13</span>
+                <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+            </div>
+            <div id="quiz-container"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  DATA
+        // ============================================================
+
+        const headingFullTexts = [
+            { numeral: "i", text: "i Being able to experiment without consequences" },
+            { numeral: "ii", text: "ii Why stories are included in games" },
+            { numeral: "iii", text: "iii The key role of the unexpected for game players" },
+            { numeral: "iv", text: "iv Transferring features of games to other types of products" },
+            { numeral: "v", text: "v The age group that games most appeal to" },
+            { numeral: "vi", text: "vi The development of video game design industry" },
+            { numeral: "vii", text: "vii Players' ability to control what occurs in games" }
+        ];
+
+        const correctHeadingMap = { q14: "vi", q15: "i", q16: "vii", q17: "iii", q18: "ii", q19: "iv" };
+
+        const researcherCorrect = { q20: "D", q21: "E", q22: "A", q23: "D" };
+        const researcherNames = { A: "Jesper Juul", B: "Raph Koster", C: "Margaret Robertson", D: "Dan Pinchbeck",
+            E: "Ben Weedon" };
+
+        const summaryCorrect = { q24: "failure", q25: "disapproval", q26: "short" };
+
+        // ============================================================
+        //  STATE
+        // ============================================================
+
+        let user = {
+            q14: "",
+            q15: "",
+            q16: "",
+            q17: "",
+            q18: "",
+            q19: "",
+            q20: "",
+            q21: "",
+            q22: "",
+            q23: "",
+            q24: "",
+            q25: "",
+            q26: ""
+        };
+        let submitted = false;
+        let dragHeadingNumeral = null;
+
+        // ============================================================
+        //  EXPLANATION BUILDERS
+        // ============================================================
+
+        function getHeadingExplanation(paraNum, userNumeral) {
+            const correct = correctHeadingMap[`q${paraNum}`];
+            let reason = "";
+            const headingMap = {
+                "vi": "The development of video game design industry",
+                "i": "Being able to experiment without consequences",
+                "vii": "Players' ability to control what occurs in games",
+                "iii": "The key role of the unexpected for game players",
+                "ii": "Why stories are included in games",
+                "iv": "Transferring features of games to other types of products"
+            };
+            switch (paraNum) {
+                case 14:
+                    reason =
+                        "Section A discusses how game design has become big business, the industry attitude toward training has changed, and game design is now a university field. → <strong>vi. The development of video game design industry</strong>.";
+                    break;
+                case 15:
+                    reason =
+                        "Section B focuses on Koster's idea that games allow failure, experimentation, and freedom from real-world consequences. → <strong>i. Being able to experiment without consequences</strong>.";
+                    break;
+                case 16:
+                    reason =
+                        "Section C highlights the player's ability to determine what happens, choose and plan. → <strong>vii. Players' ability to control what occurs in games</strong>.";
+                    break;
+                case 17:
+                    reason =
+                        "Section D discusses reward systems and the need for 'surprise rewards' to stay motivated. → <strong>iii. The key role of the unexpected for game players</strong>.";
+                    break;
+                case 18:
+                    reason =
+                        "Section E covers narrative structure, three-act structure, and why stories are included in games. → <strong>ii. Why stories are included in games</strong>.";
+                    break;
+                case 19:
+                    reason =
+                        "Section F talks about multiplayer gaming, social interaction, and gamification in other businesses. → <strong>iv. Transferring features of games to other types of products</strong>.";
+                    break;
+                default:
+                    reason = "Refer to the paragraph content.";
+            }
+            const userLabel = userNumeral ? headingMap[userNumeral] || userNumeral : '(none)';
+            const correctLabel = headingMap[correct] || correct;
+            const isCorrect = userNumeral === correct;
+            return `<div class="${isCorrect ? 'correct' : 'incorrect'}"><strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong></div>
+                    <div style="margin-top:4px;"><strong>Your heading:</strong> ${userLabel}</div>
+                    <div><strong>Correct heading:</strong> ${correctLabel}</div>
+                    <div style="margin-top:6px;border-top:1px dashed #ccc;padding-top:6px;">📖 ${reason}</div>`;
+        }
+
+        function getResearcherExplanation(qNum, selected) {
+            const correct = researcherCorrect[`q${qNum}`];
+            let statement = "",
+                detail = "";
+            if (qNum === 20) {
+                statement = "Players' involvement in games often includes thinking ahead.";
+                detail =
+                    "Dan Pinchbeck says: 'There's an emphasis on the pleasure of choosing and planning' and 'making a plan depending on your preferred play style.' → <strong>D. Dan Pinchbeck</strong>.";
+            } else if (qNum === 21) {
+                statement = "The inclusion of unanticipated elements keeps players interested.";
+                detail =
+                    "Ben Weedon says: 'A good game will provide surprise rewards halfway through... you need those occasional surprises to stay motivated.' → <strong>E. Ben Weedon</strong>.";
+            } else if (qNum === 22) {
+                statement = "It's now accepted that creating video games is a skill that can be learned.";
+                detail =
+                    "Jesper Juul says: 'game design was a strange and unteachable art, but now this attitude has mostly faded' and it's a valid university field. → <strong>A. Jesper Juul</strong>.";
+            } else if (qNum === 23) {
+                statement = "Early games were much simpler than more recent ones.";
+                detail =
+                    "Dan Pinchbeck says: 'We've moved quite dramatically away from the very first video games. These games mostly involved the player merely reacting to events.' → <strong>D. Dan Pinchbeck</strong>.";
+            }
+            const isCorrect = selected === correct;
+            const userLabel = selected ? `${selected}. ${researcherNames[selected] || ''}` : '(none)';
+            const correctLabel = `${correct}. ${researcherNames[correct] || ''}`;
+            return `<div class="${isCorrect ? 'correct' : 'incorrect'}"><strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong></div>
+                    <div style="margin-top:4px;"><strong>Statement:</strong> ${statement}</div>
+                    <div><strong>Your choice:</strong> ${userLabel}</div>
+                    <div><strong>Correct:</strong> ${correctLabel}</div>
+                    <div style="margin-top:6px;border-top:1px dashed #ccc;padding-top:6px;">📖 ${detail}</div>`;
+        }
+
+        function getSummaryExplanation(qNum, answer) {
+            const correct = summaryCorrect[`q${qNum}`];
+            let detail = "";
+            if (qNum === 24) {
+                detail =
+                    "Koster says: 'an effective learning environment is one in which failure is acceptable' and people 'not worry about what might happen.' → <strong>failure</strong>.";
+            } else if (qNum === 25) {
+                detail =
+                    "Robertson says: 'one of the strengths of games is the vague sense of disapproval that still surrounds them – they feel like something that's forbidden!' → <strong>disapproval</strong>.";
+            } else if (qNum === 26) {
+                detail =
+                    "Section E: 'a short final act is often used... Opening levels of games are also short.' → <strong>short</strong>.";
+            }
+            const isCorrect = answer === correct;
+            return `<div class="${isCorrect ? 'correct' : 'incorrect'}"><strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong></div>
+                    <div style="margin-top:4px;"><strong>Your answer:</strong> "${answer || 'blank'}"</div>
+                    <div><strong>Correct answer:</strong> "${correct}"</div>
+                    <div style="margin-top:6px;border-top:1px dashed #ccc;padding-top:6px;">📖 ${detail}</div>`;
+        }
+
+        // ============================================================
+        //  DRAG & DROP HELPERS
+        // ============================================================
+
+        function addHeadingCardToList(numeral) {
+            const container = document.getElementById('drag-headings-container');
+            if (!container) return;
+            if (container.querySelector(`.heading-drag[data-heading-num="${numeral}"]`)) return;
+            const headingData = headingFullTexts.find(h => h.numeral === numeral);
+            if (!headingData) return;
+            const card = document.createElement('div');
+            card.className = 'heading-drag';
+            card.setAttribute('draggable', 'true');
+            card.setAttribute('data-heading-num', numeral);
+            card.textContent = headingData.text;
+            card.addEventListener('dragstart', onDragStart);
+            card.addEventListener('dragend', onDragEnd);
+            container.appendChild(card);
+        }
+
+        function rebuildHeadingsContainer() {
+            const container = document.getElementById('drag-headings-container');
+            if (!container) return;
+            container.innerHTML = '';
+            const usedNumerals = [];
+            for (let i = 14; i <= 19; i++) {
+                if (user[`q${i}`]) usedNumerals.push(user[`q${i}`]);
+            }
+            headingFullTexts.forEach(h => {
+                if (!usedNumerals.includes(h.numeral)) {
+                    const card = document.createElement('div');
+                    card.className = 'heading-drag';
+                    card.setAttribute('draggable', 'true');
+                    card.setAttribute('data-heading-num', h.numeral);
+                    card.textContent = h.text;
+                    card.addEventListener('dragstart', onDragStart);
+                    card.addEventListener('dragend', onDragEnd);
+                    container.appendChild(card);
+                }
+            });
+        }
+
+        // ============================================================
+        //  DRAG EVENTS
+        // ============================================================
+
+        function onDragStart(e) {
+            const card = e.target.closest('.heading-drag');
+            if (card) {
+                dragHeadingNumeral = card.getAttribute('data-heading-num');
+                e.dataTransfer.setData("text/plain", dragHeadingNumeral);
+                card.classList.add('dragging');
+                return;
+            }
+            const dropSlot = e.target.closest('.drop-slot-passage');
+            if (dropSlot && dropSlot.classList.contains('filled')) {
+                const paraId = dropSlot.getAttribute('data-para');
+                const headingNum = user[`q${paraId}`];
+                if (headingNum) {
+                    dragHeadingNumeral = headingNum;
+                    e.dataTransfer.setData("text/plain", headingNum);
+                    e.target.classList.add('dragging');
+                }
+            }
+        }
+
+        function onDragEnd(e) {
+            const card = e.target.closest('.heading-drag');
+            if (card) card.classList.remove('dragging');
+            const dropSlot = e.target.closest('.drop-slot-passage');
+            if (dropSlot) dropSlot.classList.remove('dragging');
+            dragHeadingNumeral = null;
+        }
+
+        function onDragOver(e) {
+            e.preventDefault();
+            const slot = e.target.closest('.drop-slot-passage');
+            if (slot) slot.classList.add('drag-over');
+        }
+
+        function onDragLeave(e) {
+            const slot = e.target.closest('.drop-slot-passage');
+            if (slot) slot.classList.remove('drag-over');
+        }
+
+        function onDrop(e) {
+            e.preventDefault();
+            const dropSlot = e.target.closest('.drop-slot-passage');
+            if (dropSlot) {
+                dropSlot.classList.remove('drag-over');
+                const newNumeral = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+                if (!newNumeral) return;
+                const paraId = dropSlot.getAttribute('data-para');
+                const oldNumeral = user[`q${paraId}`];
+                if (oldNumeral === newNumeral) return;
+                if (oldNumeral && oldNumeral !== "") addHeadingCardToList(oldNumeral);
+                const draggedCard = document.querySelector(`.heading-drag[data-heading-num="${newNumeral}"]`);
+                if (draggedCard && draggedCard.parentNode) draggedCard.remove();
+                user[`q${paraId}`] = newNumeral;
+                const fullText = headingFullTexts.find(h => h.numeral === newNumeral)?.text || newNumeral;
+                dropSlot.innerHTML = fullText;
+                dropSlot.classList.add('filled');
+                dropSlot.setAttribute('draggable', 'true');
+                // Clear explanation if it exists
+                const expDiv = document.getElementById(`exp-${paraId}`);
+                if (expDiv) { expDiv.classList.remove('show');
+                    expDiv.innerHTML = ''; }
+                return;
+            }
+            // Dropped back to heading container
+            const container = e.target.closest('#drag-headings-container');
+            if (container) {
+                const headingNum = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+                if (!headingNum) return;
+                let paraToClear = null;
+                for (let i = 14; i <= 19; i++) {
+                    if (user[`q${i}`] === headingNum) { paraToClear = i; break; }
+                }
+                if (paraToClear) {
+                    user[`q${paraToClear}`] = "";
+                    const slot = document.getElementById(`drop-${paraToClear}`);
+                    if (slot) {
+                        slot.innerHTML = `<strong>${paraToClear}</strong>`;
+                        slot.classList.remove('filled');
+                        slot.setAttribute('draggable', 'false');
+                    }
+                    addHeadingCardToList(headingNum);
+                    const expDiv = document.getElementById(`exp-${paraToClear}`);
+                    if (expDiv) { expDiv.classList.remove('show');
+                        expDiv.innerHTML = ''; }
+                }
+            }
+        }
+
+        // ============================================================
+        //  RENDER
+        // ============================================================
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+
+            // --- Headings ---
+            let headingsHtml = `
+                <div class="quiz-card">
+                    <div class="section-title">📌 Questions 14–19 &nbsp; <span style="font-weight:400;font-size:0.7rem;color:#5b7a9a;">(Matching Headings)</span></div>
+                    <div style="margin-bottom:8px;font-size:0.7rem;color:#3a5a6a;">
+                        <i class="fas fa-hand-pointer"></i> Drag a heading onto a paragraph slot. Drag from a slot back to the list to remove it.
+                    </div>
+                    <div class="headings-container" id="drag-headings-container"></div>
+                </div>
+            `;
+
+            // --- People matching ---
+            let peopleHtml = `
+                <div class="quiz-card">
+                    <div class="section-title">👥 Questions 20–23 &nbsp; <span style="font-weight:400;font-size:0.7rem;color:#5b7a9a;">(Matching Experts)</span></div>
+                    <div class="expert-list-note">
+                        Look at the following statements and the list of experts below.<br>
+                        Match each statement with the correct expert, <strong>A–E</strong>.<br>
+                        Write the correct letter in boxes 20–23.<br><br>
+                        <strong>List of Experts</strong><br>
+                        <span class="expert-name">A</span> Jesper Juul &nbsp;&nbsp;
+                        <span class="expert-name">B</span> Raph Koster &nbsp;&nbsp;
+                        <span class="expert-name">C</span> Margaret Robertson &nbsp;&nbsp;
+                        <span class="expert-name">D</span> Dan Pinchbeck &nbsp;&nbsp;
+                        <span class="expert-name">E</span> Ben Weedon<br>
+                        <em>NB You may use any letter more than once.</em>
+                    </div>
+            `;
+            const statements = [
+                "20. Players' involvement in games often includes thinking ahead.",
+                "21. The inclusion of unanticipated elements keeps players interested.",
+                "22. It's now accepted that creating video games is a skill that can be learned.",
+                "23. Early games were much simpler than more recent ones."
+            ];
+            for (let i = 0; i < statements.length; i++) {
+                const qNum = 20 + i;
+                peopleHtml += `
+                    <div class="people-match-item">
+                        <div class="people-statement"><strong>${statements[i]}</strong></div>
+                        <select class="people-select" data-q="${qNum}" id="people-${qNum}" ${submitted ? 'disabled' : ''}>
+                            <option value="">— Select letter —</option>
+                            <option value="A" ${user[`q${qNum}`] === 'A' ? 'selected' : ''}>A. Jesper Juul</option>
+                            <option value="B" ${user[`q${qNum}`] === 'B' ? 'selected' : ''}>B. Raph Koster</option>
+                            <option value="C" ${user[`q${qNum}`] === 'C' ? 'selected' : ''}>C. Margaret Robertson</option>
+                            <option value="D" ${user[`q${qNum}`] === 'D' ? 'selected' : ''}>D. Dan Pinchbeck</option>
+                            <option value="E" ${user[`q${qNum}`] === 'E' ? 'selected' : ''}>E. Ben Weedon</option>
+                        </select>
+                    </div>
+                    <div id="exp-${qNum}" class="explanation-box"></div>
+                `;
+            }
+            peopleHtml += `</div>`;
+
+            // --- Summary completion ---
+            let summaryHtml = `
+                <div class="quiz-card">
+                    <div class="section-title">📝 Questions 24–26 &nbsp; <span style="font-weight:400;font-size:0.7rem;color:#5b7a9a;">(Sentence Completion)</span></div>
+                    <div style="background:#f0f4fa;padding:10px 14px;border-radius:18px;margin-bottom:14px;font-size:0.7rem;line-height:1.5;">
+                        Complete the sentences below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>
+                        Write your answers in boxes 24–26.
+                    </div>
+                    <div style="font-size:0.73rem;line-height:1.7;">
+                        <p style="font-family:inherit;font-size:0.73rem;margin-bottom:10px;">
+                            <strong>24.</strong> Koster believes that games remove people's fear of &nbsp;
+                            <span class="summary-input"><input type="text" id="inp-24" placeholder="24" ${submitted ? 'disabled' : ''} value="${user.q24}"></span>
+                        </p>
+                        <p style="font-family:inherit;font-size:0.73rem;margin-bottom:10px;">
+                            <strong>25.</strong> Robertson's view is that games feel exciting partly because of the &nbsp;
+                            <span class="summary-input"><input type="text" id="inp-25" placeholder="25" ${submitted ? 'disabled' : ''} value="${user.q25}"></span>
+                            &nbsp; that is associated with them.
+                        </p>
+                        <p style="font-family:inherit;font-size:0.73rem;margin-bottom:4px;">
+                            <strong>26.</strong> Narrative games are often structured so that the first and last parts are both &nbsp;
+                            <span class="summary-input"><input type="text" id="inp-26" placeholder="26" ${submitted ? 'disabled' : ''} value="${user.q26}"></span>
+                        </p>
+                    </div>
+                    <div id="exp-summary" class="explanation-box"></div>
+                </div>
+            `;
+
+            container.innerHTML = headingsHtml + peopleHtml + summaryHtml +
+                `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers &amp; Show Explanations</button>`;
+
+            // Rebuild heading cards
+            rebuildHeadingsContainer();
+
+            // Restore drop-slot states
+            for (let i = 14; i <= 19; i++) {
+                const slot = document.getElementById(`drop-${i}`);
+                if (slot) {
+                    if (user[`q${i}`]) {
+                        const fullText = headingFullTexts.find(h => h.numeral === user[`q${i}`])?.text || user[`q${i}`];
+                        slot.innerHTML = fullText;
+                        slot.classList.add('filled');
+                        slot.setAttribute('draggable', 'true');
+                    } else {
+                        slot.innerHTML = `<strong>${i}</strong>`;
+                        slot.classList.remove('filled');
+                        slot.setAttribute('draggable', 'false');
+                    }
+                }
+            }
+
+            // Attach drag events to drop slots
+            document.querySelectorAll('.drop-slot-passage').forEach(slot => {
+                slot.removeEventListener('dragover', onDragOver);
+                slot.removeEventListener('dragleave', onDragLeave);
+                slot.removeEventListener('drop', onDrop);
+                slot.removeEventListener('dragstart', onDragStart);
+                slot.removeEventListener('dragend', onDragEnd);
+                slot.addEventListener('dragover', onDragOver);
+                slot.addEventListener('dragleave', onDragLeave);
+                slot.addEventListener('drop', onDrop);
+                slot.addEventListener('dragstart', onDragStart);
+                slot.addEventListener('dragend', onDragEnd);
+            });
+
+            // Heading container drop
+            const headingsContainer = document.getElementById('drag-headings-container');
+            if (headingsContainer) {
+                headingsContainer.addEventListener('dragover', (e) => e.preventDefault());
+                headingsContainer.addEventListener('drop', onDrop);
+            }
+
+            // Live input/select binding (only if not submitted)
+            if (!submitted) {
+                for (let i = 20; i <= 23; i++) {
+                    const sel = document.getElementById(`people-${i}`);
+                    if (sel) {
+                        sel.addEventListener('change', (e) => {
+                            user[`q${i}`] = e.target.value;
+                            // Clear explanation on change
+                            const expDiv = document.getElementById(`exp-${i}`);
+                            if (expDiv) { expDiv.classList.remove('show');
+                                expDiv.innerHTML = ''; }
+                        });
+                    }
+                }
+                for (let i = 24; i <= 26; i++) {
+                    const inp = document.getElementById(`inp-${i}`);
+                    if (inp) {
+                        inp.addEventListener('input', (e) => {
+                            user[`q${i}`] = e.target.value.trim().toLowerCase();
+                            const expDiv = document.getElementById('exp-summary');
+                            if (expDiv) { expDiv.classList.remove('show');
+                                expDiv.innerHTML = ''; }
+                        });
+                    }
+                }
+                document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+            } else {
+                // If already submitted, show explanations again
+                evaluateQuiz();
+            }
+        }
+
+        // ============================================================
+        //  EVALUATE
+        // ============================================================
+
+        function evaluateQuiz() {
+            submitted = true;
+            let totalScore = 0;
+
+            // Headings 14–19
+            for (let i = 14; i <= 19; i++) {
+                const correct = correctHeadingMap[`q${i}`];
+                const isOk = (user[`q${i}`] === correct);
+                if (isOk) totalScore++;
+                let expDiv = document.getElementById(`exp-${i}`);
+                if (!expDiv) {
+                    expDiv = document.createElement('div');
+                    expDiv.id = `exp-${i}`;
+                    expDiv.className = 'explanation-box';
+                    const parent = document.getElementById(`drop-${i}`)?.parentElement?.parentElement;
+                    if (parent) parent.appendChild(expDiv);
+                }
+                if (expDiv) {
+                    expDiv.innerHTML = getHeadingExplanation(i, user[`q${i}`]);
+                    expDiv.classList.add('show');
+                }
+            }
+
+            // Experts 20–23
+            for (let i = 20; i <= 23; i++) {
+                const isOk = (user[`q${i}`] === researcherCorrect[`q${i}`]);
+                if (isOk) totalScore++;
+                const expDiv = document.getElementById(`exp-${i}`);
+                if (expDiv) {
+                    expDiv.innerHTML = getResearcherExplanation(i, user[`q${i}`]);
+                    expDiv.classList.add('show');
+                }
+            }
+
+            // Summary 24–26
+            let sumHtml = "";
+            for (let i = 24; i <= 26; i++) {
+                const isOk = (user[`q${i}`] === summaryCorrect[`q${i}`]);
+                if (isOk) totalScore++;
+                sumHtml += `<div style="margin-bottom:8px;">${getSummaryExplanation(i, user[`q${i}`])}</div>`;
+            }
+            const sumExp = document.getElementById('exp-summary');
+            if (sumExp) {
+                sumExp.innerHTML = `<strong>📋 Summary results (24–26)</strong><div style="margin-top:6px;">${sumHtml}</div>`;
+                sumExp.classList.add('show');
+            }
+
+            document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+
+            // Disable interactions
+            document.querySelectorAll('select, input, .heading-drag, .drop-slot-passage').forEach(el => {
+                if (el.id !== 'resetQuizBtn') el.disabled = true;
+            });
+            document.querySelectorAll('.heading-drag').forEach(el => el.setAttribute('draggable', 'false'));
+            const sb = document.getElementById('submitBtn');
+            if (sb) sb.disabled = true;
+        }
+
+        // ============================================================
+        //  RESET
+        // ============================================================
+
+        function resetAll() {
+            user = {
+                q14: "",
+                q15: "",
+                q16: "",
+                q17: "",
+                q18: "",
+                q19: "",
+                q20: "",
+                q21: "",
+                q22: "",
+                q23: "",
+                q24: "",
+                q25: "",
+                q26: ""
+            };
+            submitted = false;
+            renderQuiz();
+            document.getElementById('scoreDisplay').innerText = "0 / 13";
+        }
+
+        // ============================================================
+        //  INIT
+        // ============================================================
+
+        document.getElementById('resetQuizBtn')?.addEventListener('click', resetAll);
+        renderQuiz();
+    </script>
+</body>
+</html>
